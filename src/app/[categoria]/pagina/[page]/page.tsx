@@ -37,10 +37,22 @@ export async function generateMetadata({
   const cat = getCategory(categoria);
   const pageNum = parseInt(page, 10);
   if (!cat || Number.isNaN(pageNum) || pageNum < 2) return {};
+  const ogImg = `${SITE_URL}/og?title=${encodeURIComponent(`${cat.name} — Página ${pageNum}`)}&cat=${encodeURIComponent("Archivo")}`;
   return {
     title: `${cat.name} — Página ${pageNum}`,
     description: `${cat.intro} Archivo paginado (página ${pageNum}).`,
     alternates: { canonical: `${SITE_URL}/${cat.slug}/pagina/${pageNum}/` },
+    openGraph: {
+      type: "website",
+      url: `${SITE_URL}/${cat.slug}/pagina/${pageNum}/`,
+      title: `${cat.name} — Página ${pageNum}`,
+      description: `${cat.intro} Archivo paginado (página ${pageNum}).`,
+      images: [{ url: ogImg, width: 1200, height: 630, alt: cat.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [ogImg],
+    },
   };
 }
 

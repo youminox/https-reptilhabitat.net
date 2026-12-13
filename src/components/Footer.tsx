@@ -28,6 +28,15 @@ const LEGAL_LINKS = [
   { href: "/contacto/", label: "Contacto" },
 ];
 
+const FEATURED_GUIDES = [
+  { href: "/tipos-de-terrarios/terrarios-para-camaleones-requisitos-especificos/", label: "Terrario para Camaleones" },
+  { href: "/accesorios/como-instalar-un-termostato-en-un-terrario/", label: "Cómo Instalar un Termostato" },
+  { href: "/equipamiento/como-instalar-un-sistema-de-ventilacion-en-un-terrario/", label: "Ventilación en Terrarios" },
+  { href: "/cuidados/alimentacion-adecuada-para-reptiles-en-terrarios/", label: "Alimentación de Reptiles" },
+  { href: "/tipos-de-terrarios/terrarios-para-serpientes-tamano-y-requisitos/", label: "Terrarios para Serpientes" },
+  { href: "/equipamiento/mejores-sistemas-de-calefaccion-para-terrarios-de-reptiles/", label: "Calefacción para Terrarios" },
+];
+
 export default function Footer() {
   return (
     <footer className="mt-20 border-t border-white/10 bg-[#071611] text-white/80">
@@ -101,7 +110,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/50">
+        <div className="mt-10 border-t border-white/10 pt-6">
+          <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#bef264]">
+            Guías Destacadas
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/70">
+            {FEATURED_GUIDES.map((g) => (
+              <Link key={g.href} href={g.href} className="transition hover:text-[#bef264] hover:underline">
+                {g.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-white/10 pt-6 text-xs leading-relaxed text-white/50">
           <p>
             En calidad de Afiliado de Amazon, {SITE_NAME}.net obtiene ingresos por las compras adscritas que
             cumplen los requisitos aplicables en Amazon.es y Amazon.com sin coste adicional para el comprador.

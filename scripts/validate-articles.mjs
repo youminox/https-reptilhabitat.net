@@ -65,18 +65,37 @@ let newTrans = 0;
 let newInfo = 0;
 let newWithImg = 0;
 
+const STOP_END =
+  /\s+(de|del|para|en|con|sin|por|y|e|o|el|la|los|las|un|una|unos|unas|tu|su|mi)$/i;
+
 for (const { abs, src, doc } of all) {
   const tag = `${src}:${doc.path}`;
   if (seenPaths.has(doc.path)) errors.push(`${tag}: duplicate path`);
   seenPaths.add(doc.path);
 
+  if (!doc.seoTitle || doc.seoTitle.trim().length < 15) {
+    errors.push(`${tag}: missing/short seoTitle`);
+  } else {
+    if (seenSeoTitles.has(doc.seoTitle)) errors.push(`${tag}: duplicate seoTitle ("${doc.seoTitle}")`);
+    seenSeoTitles.add(doc.seoTitle);
+    if (STOP_END.test(doc.seoTitle.trim())) {
+      errors.push(`${tag}: truncated seoTitle ending in stopword ("${doc.seoTitle}")`);
+    }
+  }
+
+  if (!doc.metaDescription || doc.metaDescription.trim().length < 60) {
+    errors.push(`${tag}: missing/short metaDescription`);
+  } else {
+    const md = doc.metaDescription.trim();
+    if (seenDescs.has(md)) errors.push(`${tag}: duplicate metaDescription`);
+    seenDescs.add(md);
+    if (md.length > 156) errors.push(`${tag}: metaDescription too long (${md.length} > 156)`);
+    if (!/[.!?]$/.test(md)) errors.push(`${tag}: metaDescription cut mid-sentence ("${md.slice(-30)}")`);
+  }
+
   if (src === "new") {
     if (seenTitles.has(doc.title)) errors.push(`${tag}: duplicate title`);
     seenTitles.add(doc.title);
-    if (seenSeoTitles.has(doc.seoTitle)) errors.push(`${tag}: duplicate seoTitle`);
-    seenSeoTitles.add(doc.seoTitle);
-    if (seenDescs.has(doc.metaDescription)) errors.push(`${tag}: duplicate metaDescription`);
-    seenDescs.add(doc.metaDescription);
 
     // Count total rendered words (quickAnswer + html + comparison + product summaries + FAQs)
     const prodText = (doc.products || [])

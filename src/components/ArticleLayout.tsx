@@ -7,6 +7,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import ClientEffects from "@/components/ClientEffects";
 import ArticleCard from "@/components/ArticleCard";
 import AmazonAffiliateBox from "@/components/AmazonAffiliateBox";
+import AdSenseInArticle from "@/components/AdSenseInArticle";
 import OpenChatButton from "@/components/OpenChatButton";
 import {
   formatDateEs,
@@ -33,13 +34,15 @@ export default function ArticleLayout({
   const isTransactional = article.type === "transactional";
   const products = article.products || [];
 
+  const ogFallbackUrl = `${SITE_URL}/og?title=${encodeURIComponent(article.seoTitle || article.title)}&cat=${encodeURIComponent(category.name)}`;
+
   const graph: Record<string, unknown>[] = [
     {
       "@type": "Article",
       "@id": `${url}#article`,
       headline: article.title,
       description: article.metaDescription,
-      ...(hasImage && article.image ? { image: `${SITE_URL}${article.image.src}` } : {}),
+      image: hasImage && article.image ? `${SITE_URL}${article.image.src}` : ogFallbackUrl,
       inLanguage: "es",
       datePublished: article.datePublished,
       dateModified: article.dateModified,
@@ -229,6 +232,9 @@ export default function ArticleLayout({
               <AmazonAffiliateBox variant="inline" products={products} />
             )}
 
+            {/* AdSense In-Article Real Unit #1 (CLS = 0, collapses if unfilled) */}
+            {published && <AdSenseInArticle />}
+
             {/* Main Editorial Body */}
             <div
               className="prose-rh"
@@ -247,6 +253,9 @@ export default function ArticleLayout({
                 products={products}
               />
             )}
+
+            {/* AdSense In-Article Real Unit #2 (Before FAQs) */}
+            {published && <AdSenseInArticle />}
 
             {/* Expandable FAQs */}
             {article.faqs && article.faqs.length > 0 && (

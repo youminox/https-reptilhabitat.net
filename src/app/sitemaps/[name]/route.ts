@@ -1,7 +1,13 @@
-import { getCategories, getCategory, getCategoryPageCount, getPublishedByCategory } from "@/lib/content";
+import {
+  getCategories,
+  getCategory,
+  getCategoryPageCount,
+  getPublishedByCategory,
+  getTodayIso,
+} from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 export async function GET(
   _req: Request,
@@ -13,25 +19,55 @@ export async function GET(
   let urls: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [];
 
   if (cleanName === "pages") {
-    const today = "2026-12-12";
+    const today = getTodayIso();
+    const cats = getCategories();
+
+    let latestGlobal = today;
+    const catLastmods = new Map<string, string>();
+    for (const c of cats) {
+      const pub = getPublishedByCategory(c.slug);
+      const latest = pub.reduce((max, a) => {
+        const d = a.seoStatus === "vault" ? a.releaseAt : a.dateModified;
+        return d > max ? d : max;
+      }, "2026-12-12");
+      catLastmods.set(c.slug, pub.length > 0 ? latest : today);
+      if (pub.length > 0 && latest > latestGlobal) latestGlobal = latest;
+    }
+
     const staticPages = [
-      { path: "/", priority: "1.0", changefreq: "daily" },
-      { path: "/sobre-nosotros/", priority: "0.6", changefreq: "monthly" },
-      { path: "/aviso-afiliados-amazon/", priority: "0.4", changefreq: "yearly" },
-      { path: "/politica-privacidad/", priority: "0.3", changefreq: "yearly" },
-      { path: "/terminos-y-condiciones/", priority: "0.3", changefreq: "yearly" },
-      { path: "/politica-de-cookies/", priority: "0.3", changefreq: "yearly" },
-      { path: "/aviso-legal/", priority: "0.3", changefreq: "yearly" },
-      { path: "/contacto/", priority: "0.5", changefreq: "monthly" },
+      { path: "/", priority: "1.0", changefreq: "daily", lastmod: latestGlobal },
+      { path: "/sobre-nosotros/", priority: "0.6", changefreq: "monthly", lastmod: today },
+      { path: "/aviso-afiliados-amazon/", priority: "0.4", changefreq: "yearly", lastmod: today },
+      { path: "/politica-privacidad/", priority: "0.3", changefreq: "yearly", lastmod: today },
+      { path: "/terminos-y-condiciones/", priority: "0.3", changefreq: "yearly", lastmod: today },
+      { path: "/politica-de-cookies/", priority: "0.3", changefreq: "yearly", lastmod: today },
+      { path: "/aviso-legal/", priority: "0.3", changefreq: "yearly", lastmod: today },
+      { path: "/contacto/", priority: "0.5", changefreq: "monthly", lastmod: today },
     ];
     for (const p of staticPages) {
-      urls.push({ loc: `${SITE_URL}${p.path}`, lastmod: today, changefreq: p.changefreq, priority: p.priority });
+      urls.push({
+        loc: `${SITE_URL}${p.path}`,
+        lastmod: p.lastmod,
+        changefreq: p.changefreq,
+        priority: p.priority,
+      });
     }
-    for (const c of getCategories()) {
-      urls.push({ loc: `${SITE_URL}/${c.slug}/`, lastmod: today, changefreq: "weekly", priority: "0.8" });
+    for (const c of cats) {
+      const hubLastmod = catLastmods.get(c.slug) || today;
+      urls.push({
+        loc: `${SITE_URL}/${c.slug}/`,
+        lastmod: hubLastmod,
+        changefreq: "weekly",
+        priority: "0.8",
+      });
       const totalPages = getCategoryPageCount(c.slug);
       for (let p = 2; p <= totalPages; p++) {
-        urls.push({ loc: `${SITE_URL}/${c.slug}/pagina/${p}/`, lastmod: today, changefreq: "weekly", priority: "0.6" });
+        urls.push({
+          loc: `${SITE_URL}/${c.slug}/pagina/${p}/`,
+          lastmod: hubLastmod,
+          changefreq: "weekly",
+          priority: "0.6",
+        });
       }
     }
   } else {
@@ -65,7 +101,7 @@ ${urls
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=3600",
+      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

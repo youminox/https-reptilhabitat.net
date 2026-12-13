@@ -16,6 +16,12 @@ const NEW_DIR = path.join(ROOT, "content", "new");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const DATA_DIR = path.join(ROOT, "data");
 
+function trimExcerpt(text, max = 125) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[,;:\-–]+$/, "").trim() + "…";
+}
+
 function loadDir(dir, sourceLabel) {
   if (!fs.existsSync(dir)) return [];
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
@@ -41,7 +47,7 @@ function loadDir(dir, sourceLabel) {
       requiresImage: Boolean(doc.requiresImage),
       title: doc.title,
       seoTitle: doc.seoTitle || doc.title,
-      excerpt: (doc.quickAnswer || doc.metaDescription || "").slice(0, 180),
+      excerpt: trimExcerpt(doc.quickAnswer || doc.metaDescription || "", 125),
       image,
       datePublished: doc.datePublished || doc.releaseAt || "2026-12-12",
       dateModified: doc.dateModified || doc.releaseAt || "2026-12-12",

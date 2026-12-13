@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { ADSENSE_CLIENT, LEGAL_OWNER, SITE_LANG, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { ADSENSE_ERROR_PROTECTION_JS, ADSENSE_FC_SIGNAL_JS, ADSENSE_FC_SRC } from "@/lib/adsense-fc";
 import ChatWidgetLoader from "@/components/ChatWidgetLoader";
 
 const outfit = Outfit({
@@ -30,6 +31,11 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
+    title: `${SITE_NAME} — Terrarios, Equipamiento y Hábitats para Reptiles`,
+    description: SITE_TAGLINE,
+  },
+  twitter: {
+    card: "summary_large_image",
     title: `${SITE_NAME} — Terrarios, Equipamiento y Hábitats para Reptiles`,
     description: SITE_TAGLINE,
   },
@@ -76,6 +82,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
         />
+        <script async src={ADSENSE_FC_SRC} />
+        <script dangerouslySetInnerHTML={{ __html: ADSENSE_FC_SIGNAL_JS }} />
+        <script dangerouslySetInnerHTML={{ __html: ADSENSE_ERROR_PROTECTION_JS }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

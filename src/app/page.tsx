@@ -15,18 +15,20 @@ import HabitatCounters from "@/components/home/HabitatCounters";
 import {
   getCategories,
   getFeaturedVisualArticles,
-  getHomeRecentArticles,
   getPublishedArticles,
   getPublishedByCategory,
+  getTopPillarArticles,
 } from "@/lib/content";
 import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME}: Terrarios, Iluminación UVB, Equipamiento y Cuidados de Reptiles`,
+  title: {
+    absolute: "ReptilHabitat: Terrarios, UVB, Clima y Cuidados de Reptiles",
+  },
   description:
-    "Guía técnica en español para diseñar terrarios seguros, elegir lámparas UVB T5, termostatos PID, sustratos y cuidar cada especie de reptil con parámetros reales.",
+    "Guías técnicas en español para montar terrarios seguros: lámparas UVB T5, termostatos, sustratos y parámetros exactos para cada especie de reptil.",
   alternates: { canonical: `${SITE_URL}/` },
 };
 
@@ -87,7 +89,7 @@ export default function HomePage() {
   const categories = getCategories();
   const published = getPublishedArticles();
   const visualGallery = getFeaturedVisualArticles(20);
-  const recent = getHomeRecentArticles(9);
+  const topPillars = getTopPillarArticles(12);
 
   const heroItem = visualGallery[0] || published.find((a) => Boolean(a.image)) || null;
   const transactionalCount = published.filter((a) => a.type === "transactional").length;
@@ -311,14 +313,40 @@ export default function HomePage() {
               })}
             </div>
 
-            {recent.length > 0 && (
+            {topPillars.length > 0 && (
               <div className="mt-16">
-                <h2 className="font-display text-2xl font-extrabold text-[#0e241d] sm:text-3xl">
-                  Guías técnicas más consultadas
-                </h2>
-                <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {recent.map((a) => (
-                    <ArticleCard key={a.path} article={a} categoryName={catNameBySlug.get(a.category)} />
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                  <div>
+                    <span className="eyebrow">Autoridad técnica verificada</span>
+                    <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0e241d] sm:text-3xl">
+                      Guías esenciales más consultadas
+                    </h2>
+                  </div>
+                  <Link href="/cuidados/" className="text-sm font-bold text-[#15803d] hover:underline">
+                    Explorar todas las guías →
+                  </Link>
+                </div>
+                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {topPillars.map((a) => (
+                    <Link
+                      key={a.path}
+                      href={a.path}
+                      className="card group flex flex-col justify-between p-5"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0f5f2e]">
+                          <span>{catNameBySlug.get(a.category) || a.category}</span>
+                          <span aria-hidden>·</span>
+                          <span className="text-[var(--muted)]">{a.readingMinutes} min</span>
+                        </div>
+                        <h3 className="mt-2 font-display text-base font-extrabold leading-snug text-[#0e241d] transition group-hover:text-[#15803d]">
+                          {a.seoTitle || a.title}
+                        </h3>
+                      </div>
+                      <span className="mt-3 text-xs font-extrabold text-[#15803d] group-hover:underline">
+                        Leer guía →
+                      </span>
+                    </Link>
                   ))}
                 </div>
               </div>

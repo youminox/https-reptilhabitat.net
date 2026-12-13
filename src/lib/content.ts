@@ -215,6 +215,33 @@ export function getFeaturedVisualArticles(limit = 20, now: Date = new Date()): A
   return [...generated, ...fallbackWithImg].slice(0, limit);
 }
 
+export const TOP_GSC_PILLAR_PATHS: string[] = [
+  "/tipos-de-terrarios/terrarios-para-camaleones-requisitos-especificos/",
+  "/cuidados/alimentacion-adecuada-para-reptiles-en-terrarios/",
+  "/tipos-de-terrarios/terrarios-para-serpientes-tamano-y-requisitos/",
+  "/equipamiento/como-instalar-un-sistema-de-ventilacion-en-un-terrario/",
+  "/accesorios/como-instalar-un-termostato-en-un-terrario/",
+  "/comportamiento/por-que-mi-reptil-no-se-mueve/",
+  "/disenos/como-hacer-un-terrario-de-madera-resistente/",
+  "/equipamiento/mejores-sistemas-de-calefaccion-para-terrarios-de-reptiles/",
+  "/tipos-de-terrarios/como-construir-un-terrario-con-cascada-para-reptiles/",
+  "/comportamiento/por-que-mi-reptil-escarba-sustrato/",
+  "/consejos/que-hacer-si-mi-gecko-no-quiere-comer/",
+  "/reproduccion/como-saber-si-una-serpiente-esta-gravida/",
+];
+
+export function getTopPillarArticles(limit = 12, now: Date = new Date()): ArticleIndexEntry[] {
+  const published = getPublishedArticles(now);
+  const byPath = new Map(published.map((a) => [a.path, a]));
+  const picks: ArticleIndexEntry[] = [];
+  for (const p of TOP_GSC_PILLAR_PATHS) {
+    const hit = byPath.get(p);
+    if (hit) picks.push(hit);
+    if (picks.length >= limit) break;
+  }
+  return picks;
+}
+
 export function getHomeRecentArticles(limit = 9, now: Date = new Date()): ArticleIndexEntry[] {
   const published = getPublishedArticles(now);
   const picks: ArticleIndexEntry[] = [];

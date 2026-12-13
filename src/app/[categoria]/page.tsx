@@ -30,6 +30,7 @@ export async function generateMetadata({
   const cat = getCategory(categoria);
   if (!cat) return {};
   const url = `${SITE_URL}/${cat.slug}/`;
+  const ogImg = `${SITE_URL}/og?title=${encodeURIComponent(cat.name)}&cat=${encodeURIComponent("Hub Técnico")}`;
   return {
     title: `${cat.name}: Guías Técnicas y Comparativas`,
     description: cat.intro,
@@ -39,6 +40,13 @@ export async function generateMetadata({
       url,
       title: `${cat.name} | ${SITE_NAME}`,
       description: cat.intro,
+      images: [{ url: ogImg, width: 1200, height: 630, alt: cat.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${cat.name} | ${SITE_NAME}`,
+      description: cat.intro,
+      images: [ogImg],
     },
   };
 }

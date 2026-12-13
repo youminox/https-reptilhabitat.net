@@ -32,9 +32,18 @@ export async function generateMetadata({
 
   const published = isArticlePublished(article);
   const canonical = `${SITE_URL}${article.path}`;
+  const ogTitle = article.seoTitle || article.title;
+  const ogImageObj = article.image
+    ? { url: `${SITE_URL}${article.image.src}`, width: 1200, height: 675, alt: article.image.alt || ogTitle }
+    : {
+        url: `${SITE_URL}/og?title=${encodeURIComponent(ogTitle)}&cat=${encodeURIComponent(categoria)}`,
+        width: 1200,
+        height: 630,
+        alt: ogTitle,
+      };
 
   return {
-    title: article.seoTitle || article.title,
+    title: ogTitle,
     description: article.metaDescription,
     alternates: { canonical },
     robots: published
@@ -43,12 +52,18 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: canonical,
-      title: article.seoTitle || article.title,
+      title: ogTitle,
       description: article.metaDescription,
       siteName: SITE_NAME,
       publishedTime: article.datePublished,
       modifiedTime: article.dateModified,
-      ...(article.image ? { images: [{ url: `${SITE_URL}${article.image.src}`, width: 1200, height: 675, alt: article.image.alt }] } : {}),
+      images: [ogImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: article.metaDescription,
+      images: [ogImageObj.url],
     },
   };
 }
