@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEGAL_EMAIL, LEGAL_LOCATION, LEGAL_OWNER, SITE_NAME } from "@/lib/site";
+import { LEGAL_EMAIL, LEGAL_LOCATION, SITE_NAME } from "@/lib/site";
 
 const HUB_COL_1 = [
   { href: "/tipos-de-terrarios/", label: "Tipos de Terrarios" },
@@ -56,8 +56,8 @@ export default function Footer() {
               Portal técnico independiente en español sobre diseño de terrarios, iluminación UVB,
               termostatos, sustratos seguros y cuidados basados en parámetros reales para reptiles.
             </p>
-            <p className="mt-4 text-xs text-white/55">
-              Titular: <strong className="text-white/85">{LEGAL_OWNER}</strong> · {LEGAL_LOCATION} ·{" "}
+            <p className="mt-4 text-xs text-white/60">
+              Contacto editorial ({LEGAL_LOCATION}):{" "}
               <a href={`mailto:${LEGAL_EMAIL}`} className="underline hover:text-[#bef264]">
                 {LEGAL_EMAIL}
               </a>
@@ -130,9 +130,15 @@ export default function Footer() {
             La información veterinaria es orientativa y no sustituye la consulta presencial con un veterinario
             de animales exóticos.
           </p>
-          <p className="mt-2">
-            © {new Date().getFullYear()} {SITE_NAME}.net — Propiedad de {LEGAL_OWNER} ({LEGAL_LOCATION}). Todos
-            los derechos reservados.
+          <p className="mt-2 text-white/75">
+            © {new Date().getFullYear()} {SITE_NAME}.net. Todos los derechos reservados. Esta web es Propiedad de{" "}
+            <Link
+              href="/carlos-eden-lingan-borja/"
+              className="font-bold text-[#bef264] underline decoration-[#84cc16]/70 underline-offset-2 hover:text-white transition-colors"
+            >
+              CARLOS EDEN LINGAN BORJA
+            </Link>
+            .
           </p>
         </div>
       </div>

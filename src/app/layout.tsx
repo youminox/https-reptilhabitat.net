@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-import { ADSENSE_CLIENT, LEGAL_OWNER, SITE_LANG, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { ADSENSE_CLIENT, SITE_LANG, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { ADSENSE_ERROR_PROTECTION_JS, ADSENSE_FC_SIGNAL_JS, ADSENSE_FC_SRC } from "@/lib/adsense-fc";
 import ChatWidgetLoader from "@/components/ChatWidgetLoader";
 
@@ -68,8 +68,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#author`,
-        name: LEGAL_OWNER,
-        url: `${SITE_URL}/sobre-nosotros/`,
+        name: "Carlos Eden Lingan Borja",
+        alternateName: "Charlie Lingan",
+        email: "info@charlielingan.com",
+        url: `${SITE_URL}/carlos-eden-lingan-borja/`,
+        sameAs: ["https://charlielingan.com"],
       },
     ],
   };

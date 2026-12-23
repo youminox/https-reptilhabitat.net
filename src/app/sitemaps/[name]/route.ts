@@ -37,6 +37,7 @@ export async function GET(
     const staticPages = [
       { path: "/", priority: "1.0", changefreq: "daily", lastmod: latestGlobal },
       { path: "/sobre-nosotros/", priority: "0.6", changefreq: "monthly", lastmod: today },
+      { path: "/carlos-eden-lingan-borja/", priority: "0.6", changefreq: "monthly", lastmod: today },
       { path: "/aviso-afiliados-amazon/", priority: "0.4", changefreq: "yearly", lastmod: today },
       { path: "/politica-privacidad/", priority: "0.3", changefreq: "yearly", lastmod: today },
       { path: "/terminos-y-condiciones/", priority: "0.3", changefreq: "yearly", lastmod: today },

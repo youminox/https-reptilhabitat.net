@@ -7,10 +7,10 @@ export const SITE_LANG = "es";
 export const ADSENSE_CLIENT = "ca-pub-1070738569472471";
 export const ADSENSE_IN_ARTICLE_SLOT = "5970091293";
 
-export const LEGAL_OWNER = "CARLOS LINGAN BORJA";
+export const LEGAL_OWNER = "CARLOS EDEN LINGAN BORJA";
 export const LEGAL_LOCATION = "Lima, Perú";
 export const LEGAL_EMAIL = "info@charlielingan.com";
-export const AUTHOR_NAME = "Carlos Lingan";
+export const AUTHOR_NAME = "Carlos Eden Lingan Borja";
 export const AUTHOR_ROLE = "Director Editorial · Especialista en Hábitats y Terrariofilia";
 
 export const PER_PAGE = 30;
