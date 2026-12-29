@@ -4,6 +4,7 @@ import "./globals.css";
 import { ADSENSE_CLIENT, SITE_LANG, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import { ADSENSE_ERROR_PROTECTION_JS, ADSENSE_FC_SIGNAL_JS, ADSENSE_FC_SRC } from "@/lib/adsense-fc";
 import ChatWidgetLoader from "@/components/ChatWidgetLoader";
+import AmazonClickTracker from "./AmazonClickTracker";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -96,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         {children}
         <ChatWidgetLoader />
+              <AmazonClickTracker />
       </body>
     </html>
   );
