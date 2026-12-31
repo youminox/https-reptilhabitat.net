@@ -12,6 +12,8 @@ import Hero from "@/components/home/Hero";
 import BiomeSlider from "@/components/home/BiomeSlider";
 import HabitatOrbit from "@/components/home/HabitatOrbit";
 import HabitatCounters from "@/components/home/HabitatCounters";
+import AmazonAffiliateBox, { type AffiliateCardItem } from "@/components/AmazonAffiliateBox";
+import { DEFAULT_REPTILE_CATALOG } from "@/lib/amazon";
 import {
   getCategories,
   getFeaturedVisualArticles,
@@ -84,6 +86,22 @@ const CAT_ICONS: Record<string, string> = {
   egg: "🥚",
   bulb: "💡",
 };
+
+const HOME_STAR_PRODUCTS: AffiliateCardItem[] = [
+  DEFAULT_REPTILE_CATALOG.REPTIZOO_GLASS,
+  DEFAULT_REPTILE_CATALOG.ARCADIA_PROT5,
+  DEFAULT_REPTILE_CATALOG.INKBIRD_THERMOSTAT,
+].map((p) => ({
+  name: p.title,
+  badge: p.badge,
+  query: p.queryES,
+  queryES: p.queryES,
+  queryUS: p.queryUS,
+  asinES: p.asinES,
+  asinUS: p.asinUS,
+  summary: p.subtitle,
+  pros: p.features,
+}));
 
 export default function HomePage() {
   const categories = getCategories();
@@ -228,6 +246,16 @@ export default function HomePage() {
         {/* 5. Órbita Interactiva de Equipamiento Esencial (Adaptación IngredientOrbit de prunex1.com) */}
         <section className="wrap py-20">
           <HabitatOrbit />
+        </section>
+
+        {/* 5B. Productos Estrella para Terrarios en Amazon (con precios y fotos en vivo en ES) */}
+        <section className="wrap pb-10">
+          <AmazonAffiliateBox
+            variant="showcase"
+            sectionTitle="Equipamiento estrella para montar un terrario seguro"
+            sectionSubtitle="Los 3 pilares esenciales seleccionados por nuestro equipo herpetológico: terrario de apertura frontal, UVB lineal T5 y termostato con sonda."
+            products={HOME_STAR_PRODUCTS}
+          />
         </section>
 
         {/* 6. Contadores Técnicos Oscuros */}
